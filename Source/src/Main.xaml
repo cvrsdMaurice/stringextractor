@@ -1,0 +1,174 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="String Extractor – English" Language="en-US" Width="1180" Height="880" MinWidth="940" MinHeight="720"
+        WindowStartupLocation="CenterScreen" Background="#0B0F16" Foreground="#EDF2F8"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" AllowDrop="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Muted" Color="#9CA9BA"/>
+    <SolidColorBrush x:Key="Accent" Color="#78EDC1"/>
+    <Style x:Key="ButtonBase" TargetType="Button">
+      <Setter Property="Foreground" Value="#E4EBF5"/>
+      <Setter Property="Background" Value="#202A39"/>
+      <Setter Property="BorderBrush" Value="#334155"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16,10"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.8"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.6"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#A5FFE0"/><Setter TargetName="Surface" Property="BorderThickness" Value="2"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.3"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="Background" Value="#78EDC1"/><Setter Property="Foreground" Value="#092219"/><Setter Property="BorderBrush" Value="#78EDC1"/>
+    </Style>
+    <Style x:Key="CopyButton" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="Width" Value="36"/><Setter Property="Height" Value="32"/><Setter Property="Padding" Value="8"/>
+      <Setter Property="ToolTip" Value="Copy value"/>
+      <Setter Property="ContentTemplate"><Setter.Value><DataTemplate><Path Data="M 6,5 L 6,2 Q 6,1 7,1 L 14,1 Q 15,1 15,2 L 15,11 Q 15,12 14,12 L 12,12 M 2,5 L 10,5 Q 11,5 11,6 L 11,15 Q 11,16 10,16 L 2,16 Q 1,16 1,15 L 1,6 Q 1,5 2,5 Z" Stroke="#B9C9DB" StrokeThickness="1.5" Stretch="Uniform" Width="15" Height="16"/></DataTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Input" TargetType="TextBox">
+      <Setter Property="Foreground" Value="#E8F0F9"/><Setter Property="Background" Value="#0D131D"/><Setter Property="BorderBrush" Value="#2D3A4B"/>
+      <Setter Property="CaretBrush" Value="#78EDC1"/><Setter Property="SelectionBrush" Value="#397965"/><Setter Property="Padding" Value="10,7"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#78EDC1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border x:Name="Grip" Background="#42576D" CornerRadius="4" Margin="1,2" MinHeight="22"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#69849D"/></Trigger><Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="#78EDC1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="9"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Grid Background="Transparent"><Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value}" ViewportSize="{TemplateBinding ViewportSize}">
+          <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+        </Track></Grid>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="0"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="#DDE8F4"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Row" Background="Transparent" BorderBrush="#232D3C" BorderThickness="0,0,0,1" Padding="12,9"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#1A3340"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#192535"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="30,22,30,18">
+    <Grid.RowDefinitions><RowDefinition Height="86"/><RowDefinition Height="390"/><RowDefinition Height="22"/><RowDefinition Height="*"/><RowDefinition Height="34"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="62"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Border Width="44" Height="44" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,8,0,0" CornerRadius="12" BorderBrush="#365C53" BorderThickness="1" Background="#142C27">
+        <TextBlock Text="{}{ }" FontFamily="Consolas" FontWeight="Bold" FontSize="23" Foreground="#78EDC1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <StackPanel Grid.Column="1">
+        <TextBlock Text="String Extractor" FontSize="30" FontWeight="SemiBold"/>
+        <TextBlock Text="(c) cvrsd.maurice, all rights reserved" Foreground="{StaticResource Muted}" FontSize="12" Margin="1,5,0,0"/>
+      </StackPanel>
+      <Border Grid.Column="2" Background="#11251F" BorderBrush="#25473B" BorderThickness="1" CornerRadius="16" Padding="13,7" VerticalAlignment="Top" Margin="0,10,0,0">
+        <TextBlock Text="local" Foreground="#8CDEBC" FontSize="12" FontWeight="SemiBold"/>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border x:Name="DropCard" Grid.Column="0" CornerRadius="14" BorderBrush="#2D3A4A" BorderThickness="1" Background="#111924" Padding="22">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Text="YOUR FILE" Foreground="#A6B4C7" FontSize="11" FontWeight="SemiBold"/>
+          <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <Border Width="56" Height="62" HorizontalAlignment="Left" CornerRadius="12" Background="#1B2C32" Margin="0,10,0,16">
+              <Path Data="M 2,1 L 16,1 L 24,9 L 24,30 L 2,30 Z M 16,1 L 16,9 L 24,9 M 8,17 L 18,17 M 8,23 L 15,23" Stroke="#78EDC1" StrokeThickness="1.5" Width="25" Height="31" Stretch="Uniform"/>
+            </Border>
+            <TextBlock x:Name="FileTitle" Text="Drop a file here" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="66" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="FileDetail" Text="Or use the button below.&#x0a;EXE, DLL and other files." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,9,0,0" FontSize="13"/>
+            <TextBlock x:Name="StatusLabel" Text="Ready for your file" Foreground="#78EDC1" FontSize="12" Margin="0,14,0,0" TextWrapping="Wrap"/>
+            <ProgressBar x:Name="ReadProgress" Visibility="Collapsed" Height="3" Minimum="0" Maximum="100" Margin="0,9,0,0" BorderThickness="0" Foreground="#78EDC1" Background="#283547"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2">
+            <Button x:Name="ChooseFile" Content="Select file" Style="{StaticResource PrimaryButton}" Height="42" ToolTip="Select file (Ctrl+O)"/>
+            <Button x:Name="CancelAnalysis" Content="Cancel" Style="{StaticResource ButtonBase}" Visibility="Collapsed" Margin="0,8,0,0" Padding="10,6"/>
+            <TextBlock Text="Your file stays local and is&#x0a;never executed." Foreground="#8E9BB0" FontSize="12" Margin="0,13,0,0" TextAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Background="#111924" BorderBrush="#2D3A4A" BorderThickness="1" CornerRadius="14" ClipToBounds="True">
+        <Grid>
+          <Grid Margin="22,17,22,15">
+            <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel LastChildFill="True">
+              <Button x:Name="CopyAll" Content="Copy all" DockPanel.Dock="Right" Style="{StaticResource ButtonBase}" Padding="12,6" Height="32" VerticalAlignment="Top" IsEnabled="False" ToolTip="Copy all values and references (Ctrl+Shift+C)"/>
+              <StackPanel><TextBlock Text="Results" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Name="KindLabel" Text="All values at a glance" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/></StackPanel>
+            </DockPanel>
+            <Grid x:Name="ValueRows" Grid.Row="1" Margin="0,9,0,0"/>
+          </Grid>
+          <Border x:Name="LoadingOverlay" Visibility="Collapsed" Background="#F5111924" CornerRadius="14">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Grid Width="72" Height="72" Margin="0,0,0,18">
+                <Ellipse Width="60" Height="60" Stroke="#253649" StrokeThickness="3"/>
+                <Path Data="M 36,6 A 30,30 0 1 1 6,36" Stroke="#78EDC1" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5">
+                  <Path.RenderTransform><RotateTransform x:Name="SpinnerRotation"/></Path.RenderTransform>
+                </Path>
+                <TextBlock x:Name="LoadingPercent" Text="0%" FontFamily="Consolas" FontSize="14" Foreground="#A8F7D9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+              <TextBlock Text="Extracting strings" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+              <TextBlock x:Name="LoadingDetail" Text="Hashes · PE values · File references" Foreground="{StaticResource Muted}" Margin="0,9,0,0" HorizontalAlignment="Center"/>
+              <TextBlock Text="Your file is only read." Foreground="#7F91A9" FontSize="12" Margin="0,20,0,0" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="3" Background="#111924" BorderBrush="#2D3A4A" BorderThickness="1" CornerRadius="14" Padding="22,18,22,12">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="42"/><RowDefinition Height="24"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Explorer References" FontSize="18" FontWeight="SemiBold"/>
+          <Button x:Name="CopyHints" Grid.Column="1" Content="Copy results" Style="{StaticResource ButtonBase}" Height="32" Padding="12,6" VerticalAlignment="Top" Margin="15,0,0,0" IsEnabled="False"/>
+        </Grid>
+        <DockPanel Grid.Row="1" Margin="0,9,0,0">
+          <TextBlock x:Name="HintCount" DockPanel.Dock="Right" Text="0 references" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="15,0,0,0"/>
+          <TextBox x:Name="HintSearch" Style="{StaticResource Input}" ToolTip="Search file references, e.g. favorites.cfg" AutomationProperties.Name="Search file references" Width="290" HorizontalAlignment="Left"/>
+        </DockPanel>
+        <Grid Grid.Row="2" Margin="12,8,12,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="110"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Filename / Path" Foreground="#8297AF" FontSize="11"/>
+          <TextBlock Grid.Column="1" Text="Relation to file" Foreground="#8297AF" FontSize="11"/>
+          <TextBlock Grid.Column="2" Text="Source" Foreground="#8297AF" FontSize="11"/>
+        </Grid>
+        <Grid Grid.Row="3" Margin="0,4,0,0" MinHeight="50">
+          <ListBox x:Name="HintList" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" Visibility="Collapsed" ToolTip="Double-click or press Enter to view all details for the selected reference.">
+            <ListBox.ItemTemplate><DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="86"/><ColumnDefinition Width="110"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Value}" FontFamily="Consolas" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Value}" Margin="0,0,15,0"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Details}" Margin="0,0,14,0">
+                  <TextBlock Text="{Binding Relation}" Foreground="#A8DECD" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Functions}" Foreground="#8297AF" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding Encoding}" Foreground="#93A7BD" FontSize="11" VerticalAlignment="Center" ToolTip="{Binding Position}"/>
+                <Button Grid.Column="3" Style="{StaticResource ButtonBase}" Content="Open details" Tag="{Binding}" FontSize="12" Height="32" Padding="9,5" Margin="0,0,8,0" AutomationProperties.Name="Open file reference details"/>
+                <Button Grid.Column="4" Style="{StaticResource CopyButton}" Tag="{Binding Value}" AutomationProperties.Name="Copy file reference"/>
+              </Grid>
+            </DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel x:Name="HintEmpty" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,10">
+            <TextBlock x:Name="EmptyTitle" Text="File references will appear here" Foreground="#A5B5C9" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="EmptyDetail" Text="For example, .cfg, .ini, .json or full file paths." Foreground="#778BA4" FontSize="12" Margin="0,5,0,0" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+        <TextBlock x:Name="PeNote" Grid.Row="4" Visibility="Collapsed" Foreground="#8497AF" FontSize="11" Margin="0,9,0,0" TextWrapping="Wrap"/>
+      </Grid>
+    </Border>
+    <DockPanel Grid.Row="4" Margin="2,11,2,0">
+      <TextBlock DockPanel.Dock="Right" Text="CTRL+O  Select file" Foreground="#6F829B" FontSize="11"/>
+      <TextBlock x:Name="Feedback" Text="Ready. Select a file or drop it into this window." Foreground="#8FA4BB" FontSize="12" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+  </Grid>
+</Window>
