@@ -1,0 +1,11 @@
+/Source/dist/
+/Source/tests/fixtures/
+/Source/tests/renders/
+/Source/tests/*.exe
+/Source/tests/*.pdb
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
