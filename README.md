@@ -1,4 +1,4 @@
-# 🔍 StringExtractor — English
+# StringExtractor — English
 
 **Version 1.1.1** · Windows 10/11 · .NET Framework 4.8
 
@@ -6,13 +6,13 @@ Extract file hashes, PE values, and file references through a clean, modern inte
 
 ---
 
-## ⚡ Usage
+## Usage
 
 1. Open **String Extractor EN.exe**.
 2. Select a file or **drag and drop** it into the window.
 3. Copy individual values using the copy icons, or select **Copy all**.
 
-### 📋 Extracted Values
+### Extracted Values
 
 **Name → Size → MD5 → DPS → PCASVC → Sha1 → Sha256**
 
@@ -23,7 +23,7 @@ Extract file hashes, PE values, and file references through a clean, modern inte
 
 Files without a valid PE header still show hashes and file size. **DPS** and **PCASVC** are marked as unavailable.
 
-## 🔗 Explorer References
+## Explorer References
 
 Explore extracted **filenames, paths, and DLL imports**. Each entry distinguishes DLL imports, delay-loaded imports, and text references.
 
@@ -32,7 +32,7 @@ Explore extracted **filenames, paths, and DLL imports**. Each entry distinguishe
 - Search references and function names using the filter.
 - Select **Copy results** to copy the currently filtered references.
 
-## ⌨️ Shortcuts
+## Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -41,7 +41,7 @@ Explore extracted **filenames, paths, and DLL imports**. Each entry distinguishe
 | `Enter` | Open the selected reference |
 | `Esc` | Cancel analysis or close the detail window |
 
-## ⚙️ Technical Details
+## Technical Details
 
 Files are analyzed **locally** and are **never executed**. The loading animation lasts approximately **three seconds** for small files. Larger files may take longer.
 
